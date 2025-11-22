@@ -1,16 +1,24 @@
 class Television:
-    MIN_VOLUME = 0
-    MAX_VOLUME = 2
-    MIN_CHANNEL = 0
-    MAX_CHANNEL = 3
+    MIN_VOLUME: int = 0
+    MAX_VOLUME: int = 2
+    MIN_CHANNEL: int = 0
+    MAX_CHANNEL: int = 3
 
     def __init__(self):
+        """
+        Function to initialize the television
+
+        """
         self.__status = False
         self.__muted = False
-        self.__volume = Television.MIN_VOLUME
-        self.__channel = Television.MIN_CHANNEL
+        self.__volume: int = Television.MIN_VOLUME
+        self.__channel: int = Television.MIN_CHANNEL
 
     def power(self):
+        """
+        Function to turn on/off the television
+
+        """
         if self.__status is False:
             self.__status = True
 
@@ -20,6 +28,10 @@ class Television:
 
 
     def mute(self):
+        """
+        Function to change the volume of the television to mute or not mute
+
+        """
         if self.__status is True:
             if self.__muted is True:
                 self.__muted = False
@@ -27,6 +39,10 @@ class Television:
                 self.__muted = True
 
     def channel_up(self):
+        """
+        Function to change the channel of the television up by 1
+
+        """
         if self.__status is True:
             if self.__channel < Television.MAX_CHANNEL:
                 self.__channel += 1
@@ -34,6 +50,10 @@ class Television:
                 self.__channel = Television.MIN_CHANNEL
 
     def channel_down(self):
+        """
+        Function to change the channel of the television down by 1
+
+        """
         if self.__status is True:
             if self.__channel > Television.MIN_CHANNEL:
                 self.__channel -= 1
@@ -41,18 +61,31 @@ class Television:
                 self.__channel = Television.MAX_CHANNEL
 
     def volume_up(self):
+        """
+        Function to change the volume of the television up by 1
+
+        """
         if self.__status is True:
             self.__muted = False
             if self.__volume < Television.MAX_VOLUME:
                 self.__volume += 1
 
     def volume_down(self):
+        """
+        Function to change the volume of the television down by 1
+
+        """
         if self.__status is True:
             self.__muted = False
             if self.__volume > Television.MIN_VOLUME:
                 self.__volume -= 1
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """
+        Function to display the television status, channel and volume
+
+        :return: Displays power status, channel and volume muted and non muted
+        """
         if self.__muted is True:
             return f'Power = {self.__status}, Channel = {self.__channel}, Volume = {Television.MIN_VOLUME}'
         else:
