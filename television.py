@@ -4,7 +4,7 @@ class Television:
     MIN_CHANNEL: int = 0
     MAX_CHANNEL: int = 3
 
-    def __init__(self):
+    def __init__(self) -> None:
         """
         Function to initialize the television
 
@@ -14,7 +14,7 @@ class Television:
         self.__volume: int = Television.MIN_VOLUME
         self.__channel: int = Television.MIN_CHANNEL
 
-    def power(self):
+    def power(self) -> None:
         """
         Function to turn on/off the television
 
@@ -27,7 +27,7 @@ class Television:
 
 
 
-    def mute(self):
+    def mute(self) -> None:
         """
         Function to change the volume of the television to mute or not mute
 
@@ -38,7 +38,7 @@ class Television:
             else:
                 self.__muted = True
 
-    def channel_up(self):
+    def channel_up(self) -> None:
         """
         Function to change the channel of the television up by 1
 
@@ -49,7 +49,7 @@ class Television:
             else:
                 self.__channel = Television.MIN_CHANNEL
 
-    def channel_down(self):
+    def channel_down(self) -> None:
         """
         Function to change the channel of the television down by 1
 
@@ -60,7 +60,7 @@ class Television:
             else:
                 self.__channel = Television.MAX_CHANNEL
 
-    def volume_up(self):
+    def volume_up(self) -> None:
         """
         Function to change the volume of the television up by 1
 
@@ -70,7 +70,7 @@ class Television:
             if self.__volume < Television.MAX_VOLUME:
                 self.__volume += 1
 
-    def volume_down(self):
+    def volume_down(self) -> None:
         """
         Function to change the volume of the television down by 1
 
